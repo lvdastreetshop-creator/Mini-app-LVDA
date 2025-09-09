@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universo de Recompensas</title>
+<style>
+/* Base */
+body{font-family:Arial,sans-serif;background:#f0f2f5;color:#333;margin:0;padding:0;line-height:1.6;}
+body.dark{background:#121212;color:#e0e0e0;}
+header{padding:30px;text-align:center;background:linear-gradient(135deg,#6200ee,#03a9f4);color:#fff;}
+header h1{font-size:2rem;margin-bottom:5px;}
+header p{font-size:1rem;}
+button{padding:15px 25px;margin:10px;border:none;border-radius:12px;font-size:1rem;font-weight:bold;color:#fff;cursor:pointer;transition:0.3s;}
+button:hover{opacity:0.85;}
+.packs button{background:#ff6f00;}
+.packs button:hover{background:#e65100;}
+section{padding:25px;margin:15px;border-radius:15px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+body.dark section{background:#1e1e1e;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+.rewards-display,.spinner-result,.leaderboard-list{font-weight:bold;margin-top:10px;min-height:30px;font-size:1.1rem;text-align:center;}
+#toggleMode{position:fixed;top:15px;right:15px;padding:10px 18px;background:#fff;color:#6200ee;cursor:pointer;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+body.dark #toggleMode{background:#1e1e1e;color:#03a9f4;}
+.contact form{display:flex;flex-direction:column;max-width:400px;margin:auto;}
+.contact input,.contact textarea{margin-bottom:12px;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem;}
+body.dark .contact input,body.dark .contact textarea{border:1px solid #444;background:#2a2a2a;color:#e0e0e0;}
+.contact button{background:#4caf50;font-size:1.1rem;padding:12px;}
+.contact button:hover{background:#388e3c;}
+.leaderboard-list{white-space:pre;line-height:1.8;font-family:monospace;text-align:center;}
+a button{background:#03a9f4;font-size:1.2rem;padding:15px 30px;margin-top:10px;display:inline-block;}
+a button:hover{background:#0288d1;}
+</style>
+</head>
+<body>
+
+<header>
+<button id="toggleMode">Modo Oscuro</button>
+<h1>🎉 Universo de Recompensas</h1>
+<p>Gana puntos y premios exclusivos de forma divertida y fácil</p>
+<a href="#mini-app"><button>¡Empieza Ahora!</button></a>
+</header>
+
+<main>
+<section class="packs">
+<h2>Packs Disponibles</h2>
+<button onclick="alert('¡Pack Básico comprado! Disfruta de tus beneficios.')">Pack Básico</button>
+<button onclick="alert('¡Pack Premium comprado! ¡Felicidades!')">Pack Premium</button>
+<button onclick="alert('¡Pack VIP comprado! ¡Bienvenido a la élite!')">Pack VIP</button>
+</section>
+
+<section class="mini-app" id="mini-app">
+<h2>Mini App de Recompensas</h2>
+<p>Haz clic para recibir una recompensa al azar</p>
+<button id="joinBtn">Unirse al Juego</button>
+<div class="rewards-display" id="rewardsMsg"></div>
+<div>Puntos acumulados: <span id="points">0</span></div>
+</section>
+
+<section class="spinner">
+<h2>Spin & Share</h2>
+<button id="spinBtn">Gira la ruleta</button>
+<div class="spinner-result" id="spinnerResult"></div>
+</section>
+
+<section class="leaderboard-section">
+<h2>Leaderboard</h2>
+<div class="leaderboard-list" id="leaderboard"></div>
+</section>
+
+<section class="contact">
+<h2>Contacto</h2>
+<form onsubmit="alert('¡Mensaje enviado con éxito!'); return false;">
+<input type="text" placeholder="Nombre" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Tu mensaje" rows="5" required></textarea>
+<button type="submit">Enviar</button>
+</form>
+</section>
+
+<script>
+// Modo claro/oscuro
+const toggleBtn=document.getElementById('toggleMode');
+toggleBtn.onclick=()=>{document.body.classList.toggle('dark');toggleBtn.innerText=document.body.classList.contains('dark')?'Modo Claro':'Modo Oscuro';}
+
+// Mini app recompensas
+const rewards=[{text:"10 puntos",value:10},{text:"20 puntos",value:20},{text:"50 puntos",value:50},{text:"Premio especial",value:100}];
+let totalPoints=0;
+const joinBtn=document.getElementById('joinBtn');
+const rewardsMsg=document.getElementById('rewardsMsg');
+const pointsDisplay=document.getElementById('points');
+joinBtn.onclick=()=>{const r=rewards[Math.floor(Math.random()*rewards.length)];rewardsMsg.innerText="¡Has recibido: "+r.text+"!";totalPoints+=r.value;pointsDisplay.innerText=totalPoints;updateLeaderboard(totalPoints);}
+
+// Spinner
+const spinnerPrizes=["100 pts","50 pts","200 pts","Premio especial (250 pts)","0 pts"];
+const spinBtn=document.getElementById('spinBtn');
+const spinnerResult=document.getElementById('spinnerResult');
+spinBtn.onclick=()=>{const p=spinnerPrizes[Math.floor(Math.random()*spinnerPrizes.length)];spinnerResult.innerText="¡Has ganado: "+p+"!";}
+
+// Leaderboard
+const leaderboardList=document.getElementById('leaderboard');
+let board=[{name:"Jugador1",points:100},{name:"Jugador2",points:80},{name:"Jugador3",points:50}];
+function updateLeaderboard(newPts){const i=board.findIndex(p=>p.name==="Tú");if(i!==-1){board[i].points=newPts;}else{board.push({name:"Tú",points:newPts});}board.sort((a,b)=>b.points-a.points);leaderboardList.innerHTML=board.map((p,i)=>(i+1)+". "+p.name.padEnd(10,' ')+" - "+p.points+" pts").join('\n');}
+updateLeaderboard(0);
+</script>
+
+</body>
+</html>
